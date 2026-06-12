@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psychologia kulturowa, test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f0e4;
+    --paper-2:#fbf7ee;
+    --ink:#2b2620;
+    --ink-soft:#5c544a;
+    --gold:#c9921f;
+    --gold-deep:#a9760e;
+    --line:#e3d8c2;
+    --green:#2f7d4f;
+    --green-bg:#e8f3ea;
+    --red:#b03a2e;
+    --red-bg:#f6e7e3;
+    --shadow:0 1px 2px rgba(43,38,32,.06),0 8px 28px rgba(43,38,32,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(201,146,31,.10), transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:32px 22px 80px}
+  .eyebrow{
+    font-family:"Inter",sans-serif;
+    font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold-deep);font-weight:600;margin-bottom:10px;
+  }
+  h1{
+    font-family:"Fraunces",serif;font-weight:600;
+    font-size:clamp(2rem,5.5vw,2.9rem);line-height:1.05;
+    margin:0 0 14px;letter-spacing:-.01em;
+  }
+  h1 em{font-style:italic;color:var(--gold-deep)}
+  .lead{color:var(--ink-soft);font-size:1.02rem;max-width:54ch}
+  .card{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    padding:26px 24px;
+  }
+  .rule{height:3px;width:64px;background:var(--gold);border-radius:3px;margin:0 0 22px}
+
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px}
+  .chip{
+    font-size:.84rem;color:var(--ink-soft);
+    background:var(--paper);border:1px solid var(--line);
+    padding:7px 12px;border-radius:999px;
+  }
+  .chip b{color:var(--ink);font-weight:600}
+  .mode-title{font-family:"Fraunces",serif;font-size:1.05rem;font-weight:600;margin:0 0 12px}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+  .mode{
+    text-align:left;cursor:pointer;background:var(--paper);
+    border:1.5px solid var(--line);border-radius:14px;padding:16px 16px;
+    transition:border-color .15s, background .15s, transform .05s;
+    color:var(--ink);font:inherit;
+  }
+  .mode:hover{border-color:var(--gold)}
+  .mode[aria-pressed="true"]{border-color:var(--gold);background:#fff;box-shadow:inset 0 0 0 1px var(--gold)}
+  .mode strong{display:block;font-family:"Fraunces",serif;font-size:1.05rem;margin-bottom:4px}
+  .mode span{font-size:.86rem;color:var(--ink-soft)}
+
+  .btn{
+    font:inherit;font-weight:600;cursor:pointer;
+    background:var(--gold);color:#2b2008;border:none;
+    padding:14px 22px;border-radius:12px;font-size:1rem;
+    transition:background .15s, transform .05s;
+  }
+  .btn:hover{background:var(--gold-deep);color:#fff}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-ghost{
+    background:transparent;color:var(--ink);
+    border:1.5px solid var(--line);
+  }
+  .btn-ghost:hover{background:var(--paper);color:var(--ink);border-color:var(--gold)}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .counter{font-family:"Fraunces",serif;font-size:1rem;color:var(--ink-soft)}
+  .counter b{color:var(--ink)}
+  .mode-tag{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+  .progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:26px}
+  .progress > i{display:block;height:100%;background:var(--gold);border-radius:6px;transition:width .25s ease}
+  .qtext{font-family:"Fraunces",serif;font-size:1.32rem;font-weight:600;line-height:1.3;margin:0 0 22px}
+  .options{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+  .opt{
+    display:flex;gap:13px;align-items:flex-start;text-align:left;
+    background:var(--paper);border:1.5px solid var(--line);border-radius:13px;
+    padding:14px 15px;cursor:pointer;font:inherit;color:var(--ink);
+    transition:border-color .12s, background .12s;
+  }
+  .opt:hover:not([disabled]){border-color:var(--gold)}
+  .opt[aria-pressed="true"]{border-color:var(--gold);background:#fff;box-shadow:inset 0 0 0 1px var(--gold)}
+  .opt .key{
+    flex:0 0 auto;width:26px;height:26px;border-radius:7px;
+    background:#fff;border:1px solid var(--line);
+    display:grid;place-items:center;font-weight:600;font-size:.86rem;color:var(--ink-soft);
+  }
+  .opt[aria-pressed="true"] .key{background:var(--gold);color:#2b2008;border-color:var(--gold)}
+  .opt .label{padding-top:2px}
+  .opt.correct{border-color:var(--green);background:var(--green-bg)}
+  .opt.correct .key{background:var(--green);color:#fff;border-color:var(--green)}
+  .opt.wrong{border-color:var(--red);background:var(--red-bg)}
+  .opt.wrong .key{background:var(--red);color:#fff;border-color:var(--red)}
+  .opt[disabled]{cursor:default}
+  .explain{
+    border-left:3px solid var(--gold);
+    background:var(--paper);
+    padding:13px 15px;border-radius:0 10px 10px 0;
+    font-size:.92rem;color:var(--ink-soft);margin-bottom:22px;
+  }
+  .explain b{color:var(--ink)}
+  .nav{display:flex;justify-content:space-between;gap:12px}
+
+  .score-big{font-family:"Fraunces",serif;font-size:3.4rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+  .score-big small{font-size:1.2rem;color:var(--ink-soft);font-weight:400}
+  .grade{font-family:"Fraunces",serif;font-size:1.3rem;font-weight:600;margin:8px 0 4px}
+  .review{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+  .rev-item{border:1px solid var(--line);border-radius:13px;padding:16px;background:var(--paper-2)}
+  .rev-q{font-family:"Fraunces",serif;font-weight:600;font-size:1rem;margin:0 0 10px;line-height:1.35}
+  .rev-q span{color:var(--ink-soft);font-weight:400;margin-right:6px}
+  .rev-line{display:flex;gap:9px;align-items:baseline;font-size:.92rem;margin-bottom:4px}
+  .dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;margin-top:6px}
+  .dot.ok{background:var(--green)}
+  .dot.no{background:var(--red)}
+  .rev-line .who{color:var(--ink-soft);flex:0 0 auto}
+  .rev-exp{font-size:.88rem;color:var(--ink-soft);margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+  .hidden{display:none}
+  footer{margin-top:34px;font-size:.8rem;color:var(--ink-soft);text-align:center}
+  @media(max-width:520px){.modes{grid-template-columns:1fr}.nav{flex-direction:column-reverse}.nav .btn{width:100%}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="start">
+    <div class="eyebrow">Uniwersytet Vizja, kolokwium</div>
+    <h1>Psychologia <em>kulturowa</em></h1>
+    <p class="lead">Test sprawdzający z całego wykładu: WEIRD, wymiary Hofstede, ekspresja emocji, zdrowie psychiczne w ujęciu międzykulturowym, rasizm, epigenetyka, zawłaszczanie kulturowe i akulturacja Berry'ego.</p>
+    <div class="meta">
+      <span class="chip"><b id="qcount">30</b> pytań</span>
+      <span class="chip">jednokrotny wybór</span>
+      <span class="chip">pytania i odpowiedzi losowane</span>
+    </div>
+    <div class="card">
+      <p class="mode-title">Wybierz tryb</p>
+      <div class="modes" id="modes">
+        <button class="mode" data-mode="study" aria-pressed="true">
+          <strong>Tryb nauki</strong>
+          <span>Prawidłowa odpowiedź i wyjaśnienie widoczne od razu.</span>
+        </button>
+        <button class="mode" data-mode="exam" aria-pressed="false">
+          <strong>Tryb egzaminu</strong>
+          <span>Wybierasz odpowiedź, prawidłowa pokazuje się od razu po wyborze. Wynik na końcu.</span>
+        </button>
+      </div>
+      <button class="btn" id="startBtn">Rozpocznij test</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <span class="counter">Pytanie <b id="cur">1</b> z <span id="tot">30</span></span>
+      <span class="mode-tag" id="modeTag">Tryb nauki</span>
+    </div>
+    <div class="progress"><i id="bar" style="width:0%"></i></div>
+    <div class="card">
+      <p class="qtext" id="qtext"></p>
+      <div class="options" id="options"></div>
+      <div class="explain hidden" id="explain"></div>
+      <div class="nav">
+        <button class="btn btn-ghost" id="prevBtn">Wstecz</button>
+        <button class="btn" id="nextBtn" disabled>Dalej</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="hidden">
+    <div class="eyebrow" id="resEyebrow">Wynik</div>
+    <div class="card">
+      <div class="score-big" id="scoreBig"><span id="scoreNum">0</span><small> / <span id="scoreTot">30</span></small></div>
+      <div class="grade" id="grade"></div>
+      <p class="lead" id="scorePct" style="margin:0"></p>
+      <div class="btn-row" style="margin-top:22px">
+        <button class="btn" id="retryBtn">Jeszcze raz (nowe losowanie)</button>
+        <button class="btn btn-ghost" id="homeBtn">Zmień tryb</button>
+      </div>
+    </div>
+    <div class="review" id="review"></div>
+  </section>
+
+  <footer>Materiał: wykład Psychologia kulturowa, mgr Karolina Jóźwik</footer>
+</div>
+
+<script>
+"use strict";
+
+var QUESTIONS = [
+  {q:"Co oznacza akronim WEIRD w psychologii?",
+   o:["Western, Educated, Industrialized, Rich, Democratic","Wealthy, Educated, Intelligent, Rational, Developed","Western, Emotional, Independent, Religious, Diverse","Worldwide, Egalitarian, Industrial, Rural, Democratic"],
+   c:0,e:"WEIRD to populacje zachodnie, wykształcone, uprzemysłowione, zamożne i demokratyczne. Termin spopularyzowali Henrich, Heine i Norenzayan (2010)."},
+  {q:"Jaki odsetek światowej populacji stanowią populacje WEIRD, mimo że dostarczają 80 do 95% uczestników badań psychologicznych?",
+   o:["około 50%","około 30%","około 12%","około 5%"],
+   c:2,e:"Populacje WEIRD to około 12% ludzi na świecie, a jednocześnie 80 do 95% badanych. To podważa uniwersalność wielu teorii."},
+  {q:"Kto spopularyzował pojęcie WEIRD w artykule z 2010 roku?",
+   o:["Geert Hofstede","Henrich, Heine i Norenzayan","Richard Nisbett","John W. Berry"],
+   c:1,e:"Artykuł The weirdest people in the world? (2010) napisali Joseph Henrich, Steven Heine i Ara Norenzayan."},
+  {q:"W badaniu Nisbetta (The Geography of Thought) osoby z USA łączyły pandę z małpą, kierując się:",
+   o:["relacją funkcjonalną","podobieństwem wizualnym","kategoryzacją taksonomiczną","skojarzeniem emocjonalnym"],
+   c:2,e:"Osoby z USA grupowały obiekty według kategorii ('to zwierzęta'), czyli kategoryzacja taksonomiczna."},
+  {q:"Osoby z Chin w tym samym badaniu częściej łączyły banana z małpą, kierując się:",
+   o:["relacją funkcjonalną ('małpa je banany')","kategorią 'to zwierzęta'","kolorem obiektów","wielkością obiektów"],
+   c:0,e:"Osoby z Chin częściej grupowały obiekty według relacji funkcjonalnej między nimi, nie wspólnej kategorii."},
+  {q:"Kultura może wpływać nawet na podstawowe procesy poznawcze. Który z poniższych NIE został wymieniony na wykładzie jako taki proces?",
+   o:["percepcja","uwaga","kategoryzacja","pamięć robocza"],
+   c:3,e:"Na slajdzie wymieniono percepcję, uwagę, kategoryzację i rozumowanie. Pamięć robocza nie była na tej liście."},
+  {q:"Jak Geert Hofstede zdefiniował kulturę?",
+   o:["zbiór zwyczajów, wartości i religii","zbiorowe zaprogramowanie umysłu odróżniające członków jednej grupy od drugiej","system norm prawnych regulujących zachowanie","wrodzony wzorzec reakcji emocjonalnych"],
+   c:1,e:"Definicja Hofstedego: kultura to zbiorowe zaprogramowanie umysłu, które odróżnia członków jednej grupy od drugiej."},
+  {q:"Wymiar 'unikanie niepewności' (uncertainty avoidance) opisuje:",
+   o:["stopień akceptacji nierówności społecznych","stopień, w jakim jednostka postrzega siebie jako autonomiczną","stopień, w jakim członkowie kultury odczuwają niepewność jako zagrożenie i dążą do jej redukcji","stopień ważności rywalizacji i sukcesu"],
+   c:2,e:"Unikanie niepewności to nasilenie, z jakim ludzie traktują niepewność jako zagrożenie i próbują ją ograniczać normami i kontrolą."},
+  {q:"Kultury o silnym unikaniu niepewności charakteryzują się zwykle:",
+   o:["niskim poziomem stresu i akceptacją odmienności","ograniczeniem liczby praw do minimum","pozytywnym stosunkiem do bezczynności","wysokim poziomem stresu oraz niechęcią wobec odmienności i innowacji"],
+   c:3,e:"Silne unikanie niepewności wiąże się z wysokim stresem, silną potrzebą regulacji i niechęcią do odmienności oraz innowacji."},
+  {q:"Wymiar 'dystans władzy' (power distance) odnosi się do:",
+   o:["stopnia akceptacji nierówności społecznych i hierarchii","preferencji dla rywalizacji nad współpracą","tendencji do unikania ryzyka","stopnia identyfikacji z grupą"],
+   c:0,e:"Dystans władzy to stopień, w jakim ludzie akceptują nierówności społeczne i hierarchię jako naturalne."},
+  {q:"W kulturach o dużym dystansie władzy podwładni zwykle:",
+   o:["oczekują konsultacji przy podejmowaniu decyzji","oczekują instrukcji od przełożonych","dążą do decentralizacji","zakładają, że wszyscy powinni mieć równe prawa"],
+   c:1,e:"Przy dużym dystansie władzy hierarchia jest normą: podwładni oczekują instrukcji, a przełożonym przysługują przywileje."},
+  {q:"Wymiar indywidualizm kontra kolektywizm określa:",
+   o:["stopień akceptacji hierarchii","poziom unikania niepewności","czy jednostka postrzega siebie jako autonomiczną, czy jako część grupy","stopień ważności wartości materialnych"],
+   c:2,e:"Ten wymiar mówi, na ile człowiek skupia się na sobie i najbliższej rodzinie, a na ile identyfikuje się z grupą."},
+  {q:"W kulturach kolektywistycznych, w odróżnieniu od indywidualistycznych:",
+   o:["osiągnięcie celu jest ważniejsze od relacji","zarządzanie jest zarządzaniem jednostek","decyzje o zatrudnieniu zależą głównie od umiejętności i osiągnięć","interes grupy jest ważniejszy od interesu jednostki"],
+   c:3,e:"W kolektywizmie interes grupy góruje nad interesem jednostki, a relacje międzyludzkie są ważniejsze od celu."},
+  {q:"'Męskość kultury' w modelu Hofstede oznacza stopień ważności wartości takich jak:",
+   o:["odnoszenie sukcesów, zarabianie i konkurowanie","opiekowanie się innymi i troska o jakość życia","równość i solidarność","rozwiązywanie konfliktów przez kompromis"],
+   c:0,e:"Męskość kultury podkreśla sukces, zarobki i rywalizację, w opozycji do cech 'żeńskich' jak troska i dobra atmosfera."},
+  {q:"Eksperyment Ekmana i Friesena (1971) pokazał, że gdy Amerykanie i Japończycy oglądali stresujące filmy SAMI:",
+   o:["Japończycy ukrywali negatywne emocje","ich reakcje emocjonalne (strach, obrzydzenie) były podobne","Amerykanie tłumili emocje silniej","nie wystąpiły żadne reakcje emocjonalne"],
+   c:1,e:"W samotności reakcje obu grup były podobne. Różnice pojawiały się dopiero przy obserwatorze."},
+  {q:"Główny wniosek z eksperymentu Ekmana i Friesena brzmiał, że:",
+   o:["emocje są w pełni wrodzone i niezależne od kultury","Japończycy nie odczuwają negatywnych emocji","ekspresja emocji jest kulturowo regulowana","obecność obserwatora nie wpływa na ekspresję"],
+   c:2,e:"Emocje są biologiczne, ale ich ekspresja jest kulturowo regulowana. Przy obserwatorze Japończycy ukrywali emocje negatywne."},
+  {q:"Według wykładu, w wielu kulturach pozazachodnich depresja częściej wyraża się przez:",
+   o:["uczucie pustki i braku sensu życia","wycofanie społeczne","myśli rezygnacyjne","objawy fizyczne, np. bóle głowy, zmęczenie, problemy żołądkowe"],
+   c:3,e:"To samo zaburzenie bywa inaczej wyrażane: na Zachodzie częściej smutek i pustka, gdzie indziej częściej objawy somatyczne."},
+  {q:"Pojęcie 'kulturowo kompetentnej psychologii' wiąże się z tezą, że:",
+   o:["skuteczność terapii zależy od dopasowania do kultury pacjenta","terapia działa wszędzie tak samo","testy psychologiczne są uniwersalne","wartości pacjenta nie wpływają na efektywność terapii"],
+   c:0,e:"Terapia oparta na wartościach obcych pacjentowi (np. autonomia wobec osoby ceniącej relacje rodzinne) bywa mniej skuteczna."},
+  {q:"Według American Anthropological Association 'rasa' jest przede wszystkim:",
+   o:["kategorią biologiczną o ostrych granicach","konstruktem społecznym","pojęciem czysto genetycznym","zjawiskiem niezmiennym historycznie"],
+   c:1,e:"AAA podkreśla, że rasa jest konstruktem społecznym, a jej granice są historycznie i kulturowo zmienne (por. Lewontin, 1972)."},
+  {q:"Który typ rasizmu opisuje polityki, zasady i praktyki instytucji prowadzące do nierównego traktowania, często nieświadomie?",
+   o:["rasizm indywidualny","rasizm symboliczny","rasizm instytucjonalny","mikroagresje"],
+   c:2,e:"Rasizm instytucjonalny to nierówne traktowanie wpisane w polityki i praktyki instytucji, np. trudniejszy dostęp do pracy czy awansu."},
+  {q:"Pytania w stylu 'Skąd naprawdę pochodzisz?' albo 'Mówisz bardzo dobrze po polsku' to przykłady:",
+   o:["rasizmu instytucjonalnego","rasizmu kulturowego","rasizmu symbolicznego","mikroagresji"],
+   c:3,e:"To codzienne, subtelne komentarze, które wyrażają uprzedzenia i ranią osoby z mniejszości, czyli mikroagresje."},
+  {q:"W psychologicznym mechanizmie 'MY kontra ONI' struktura mózgu wykrywająca potencjalne zagrożenie to:",
+   o:["ciało migdałowate","hipokamp","kora przedczołowa","móżdżek"],
+   c:0,e:"Ciało migdałowate wykrywa zagrożenie i uruchamia reakcję stresową, która sprzyja stereotypom i uproszczonemu myśleniu."},
+  {q:"Dehumanizacja działa psychologicznie przede wszystkim przez:",
+   o:["zwiększenie empatii wobec grupy","obniżenie empatii wobec danej grupy","wzmocnienie poczucia winy","redukcję stereotypów"],
+   c:1,e:"Dehumanizacja odbiera innym pełnię człowieczeństwa i obniża empatię, co ułatwia akceptację przemocy i nierównego traktowania."},
+  {q:"Czym zajmuje się epigenetyka według fragmentu o 'pamięci genów'?",
+   o:["zmianą sekwencji DNA pod wpływem środowiska","dziedziczeniem cech nabytych w sposób lamarckowski","badaniem, jak środowisko wpływa na odczytywanie genów, podczas gdy samo DNA się nie zmienia","mapowaniem całego genomu człowieka"],
+   c:2,e:"DNA się nie zmienia, zmienia się sposób odczytywania genów. Stres, trauma i środowisko mogą wpływać na ich aktywność."},
+  {q:"Zawłaszczanie kulturowe (cultural appropriation) różni się od zwykłego zapożyczenia tym, że:",
+   o:["dotyczy wyłącznie jedzenia i muzyki","zawsze jest świadome i celowe","nie wiąże się z żadną relacją władzy","grupa dominująca przejmuje element kultury mniejszości, wyrywa go z kontekstu, a grupa źródłowa była za niego dyskryminowana"],
+   c:3,e:"Problemem nie jest samo zapożyczenie, lecz relacja władzy, historia i brak szacunku dla kontekstu."},
+  {q:"Mechanizm 'outgroup homogeneity effect' polega na tym, że:",
+   o:["własną grupę widzimy jako różnorodną, a grupę obcą jako 'wszyscy podobni'","upraszczamy kulturę do estetyki i atrakcyjnego dodatku","traktujemy kulturę jako produkt lub trend","przypisujemy grupie jedną wspólną 'istotę'"],
+   c:0,e:"Mamy mniej informacji o 'innych', więc mózg upraszcza ich obraz: swoi są różni, obcy 'wszyscy tacy sami'."},
+  {q:"Według Johna W. Berry'ego strategia, w której człowiek zachowuje swoją kulturę i jednocześnie uczestniczy w kulturze większościowej, to:",
+   o:["asymilacja","integracja","separacja","marginalizacja"],
+   c:1,e:"Integracja łączy zachowanie własnej kultury z udziałem w kulturze większościowej, co daje tożsamość podwójną."},
+  {q:"Która ze strategii akulturacji Berry'ego wiąże się z najwyższym ryzykiem problemów psychicznych?",
+   o:["integracja","asymilacja","marginalizacja","separacja"],
+   c:2,e:"Marginalizacja to brak więzi zarówno z własną, jak i z większościową kulturą, co daje najwyższe ryzyko problemów psychicznych."},
+  {q:"W badaniu Berry, Phinney, Sam i Vedder (2006) młodzież integrująca się charakteryzowała się:",
+   o:["większą samotnością i lękiem","problemami tożsamościowymi","wyższym ryzykiem problemów psychicznych","wyższym dobrostanem, mniejszą liczbą objawów depresyjnych i wyższą samooceną"],
+   c:3,e:"Młodzież integrująca miała wyższy dobrostan i samoocenę oraz lepsze relacje. Marginalizacja wiązała się z lękiem i samotnością."},
+  {q:"Stres akulturacyjny to:",
+   o:["napięcie wynikające z funkcjonowania między różnymi kulturami","lęk występujący wyłącznie u uchodźców","reakcja występująca tylko po utracie pracy w nowym kraju","chwilowy szok kulturowy mijający po kilku dniach"],
+   c:0,e:"Życie między kulturami to ciągłe wyzwania i napięcie. Źródłami są m.in. bariera językowa, utrata statusu i dyskryminacja."}
+];
+
+var GRADES = [
+  {min:0.91, g:"Bardzo dobry (5.0)", note:"Materiał masz opanowany."},
+  {min:0.81, g:"Dobry plus (4.5)", note:"Solidnie, kilka drobiazgów do dopracowania."},
+  {min:0.71, g:"Dobry (4.0)", note:"Dobra podstawa, warto powtórzyć słabsze tematy."},
+  {min:0.61, g:"Dostateczny plus (3.5)", note:"Przejdzie, ale jest sporo do powtórki."},
+  {min:0.51, g:"Dostateczny (3.0)", note:"Na styk, przejrzyj wyjaśnienia przy błędach."},
+  {min:0.0,  g:"Niedostateczny (2.0)", note:"Wróć do wykładu i powtórz cały materiał."}
+];
+
+var mode = "study";
+var order = [];
+var optMaps = [];
+var answers = [];
+var idx = 0;
+
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=a[i];a[i]=a[j];a[j]=t;
+  }
+  return a;
+}
+
+function el(id){return document.getElementById(id);}
+
+function buildSession(){
+  order = shuffle(QUESTIONS.map(function(_,i){return i;}));
+  optMaps = [];
+  answers = [];
+  for(var k=0;k<order.length;k++){
+    optMaps.push(shuffle(QUESTIONS[order[k]].o.map(function(_,i){return i;})));
+    answers.push(null);
+  }
+  idx = 0;
+}
+
+function startQuiz(){
+  buildSession();
+  el("start").classList.add("hidden");
+  el("results").classList.add("hidden");
+  el("quiz").classList.remove("hidden");
+  el("tot").textContent = order.length;
+  el("modeTag").textContent = mode === "study" ? "Tryb nauki" : "Tryb egzaminu";
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var qi = order[idx];
+  var Q = QUESTIONS[qi];
+  var map = optMaps[idx];
+  el("cur").textContent = idx + 1;
+  el("bar").style.width = ((idx) / order.length * 100) + "%";
+  el("qtext").textContent = Q.q;
+
+  var letters = ["A","B","C","D","E","F"];
+  var optsBox = el("options");
+  optsBox.innerHTML = "";
+  var answered = answers[idx] !== null;
+  // tryb nauki: odpowiedz widoczna od razu; tryb egzaminu: od razu po wyborze
+  var reveal = (mode === "study") || answered;
+
+  for(var p=0;p<map.length;p++){
+    (function(pos){
+      var btn = document.createElement("button");
+      btn.className = "opt";
+      btn.type = "button";
+      var origIndex = map[pos];
+      btn.setAttribute("aria-pressed", answers[idx] === pos ? "true" : "false");
+      btn.innerHTML = '<span class="key">'+letters[pos]+'</span><span class="label">'+
+        escapeHtml(Q.o[origIndex])+'</span>';
+      if(reveal){
+        btn.disabled = true;
+        if(origIndex === Q.c) btn.classList.add("correct");
+        else if(answers[idx] === pos) btn.classList.add("wrong");
+      }
+      btn.addEventListener("click", function(){ choose(pos); });
+      optsBox.appendChild(btn);
+    })(p);
+  }
+
+  var exp = el("explain");
+  if(reveal){
+    var correctLetter = letters[map.indexOf(Q.c)];
+    if(mode === "study"){
+      exp.innerHTML = '<b>Prawidłowa odpowiedź: '+correctLetter+'. </b>'+escapeHtml(Q.e);
+    } else {
+      var chosenOrig = map[answers[idx]];
+      var ok = chosenOrig === Q.c;
+      exp.innerHTML = '<b>'+(ok ? 'Dobrze. ' : 'Niepoprawnie. Prawidłowa odpowiedź: '+correctLetter+'. ')+'</b>'+escapeHtml(Q.e);
+    }
+    exp.classList.remove("hidden");
+  } else {
+    exp.classList.add("hidden");
+  }
+
+  el("prevBtn").style.visibility = idx === 0 ? "hidden" : "visible";
+  el("nextBtn").textContent = (idx === order.length - 1) ? "Zakończ" : "Dalej";
+  el("nextBtn").disabled = (mode === "study") ? false : (answers[idx] === null);
+}
+
+function choose(pos){
+  if(answers[idx] !== null) return; // po wyborze odpowiedz jest zablokowana
+  answers[idx] = pos;
+  renderQuestion();
+}
+
+function next(){
+  if(mode === "exam" && answers[idx] === null) return;
+  if(idx === order.length - 1){ showResults(); return; }
+  idx++;
+  renderQuestion();
+}
+function prev(){ if(idx>0){ idx--; renderQuestion(); } }
+
+function score(){
+  var s = 0;
+  for(var k=0;k<order.length;k++){
+    if(answers[k] === null) continue;
+    var orig = optMaps[k][answers[k]];
+    if(orig === QUESTIONS[order[k]].c) s++;
+  }
+  return s;
+}
+
+function showResults(){
+  el("bar").style.width = "100%";
+  var tot = order.length;
+  var letters = ["A","B","C","D","E","F"];
+  var review = (mode === "exam");
+
+  if(review){
+    var s = score();
+    var pct = s / tot;
+    el("resEyebrow").textContent = "Wynik";
+    el("scoreBig").classList.remove("hidden");
+    el("scoreNum").textContent = s;
+    el("scoreTot").textContent = tot;
+    el("scorePct").textContent = Math.round(pct*100) + "% poprawnych odpowiedzi.";
+    var g = GRADES.find(function(x){ return pct >= x.min; });
+    el("grade").textContent = g.g + ". " + g.note;
+  } else {
+    el("resEyebrow").textContent = "Przegląd";
+    el("scoreBig").classList.add("hidden");
+    el("grade").textContent = "Przegląd zakończony";
+    el("scorePct").textContent = "Przejrzane wszystkie pytania ("+tot+"). Poniżej cały materiał z prawidłowymi odpowiedziami.";
+  }
+
+  var rev = el("review");
+  rev.innerHTML = "";
+  for(var k=0;k<order.length;k++){
+    var Q = QUESTIONS[order[k]];
+    var map = optMaps[k];
+    var correctPos = map.indexOf(Q.c);
+
+    var item = document.createElement("div");
+    item.className = "rev-item";
+    var html = '<p class="rev-q"><span>'+(k+1)+'.</span>'+escapeHtml(Q.q)+'</p>';
+
+    if(review){
+      var chosenPos = answers[k];
+      var chosenOrig = chosenPos === null ? null : map[chosenPos];
+      var ok = chosenOrig === Q.c;
+      html += '<div class="rev-line"><span class="dot '+(ok?"ok":"no")+'"></span>'+
+              '<span class="who">Twoja:</span><span>'+
+              (chosenPos===null ? "brak odpowiedzi" : letters[chosenPos]+". "+escapeHtml(Q.o[chosenOrig]))+'</span></div>';
+      if(!ok){
+        html += '<div class="rev-line"><span class="dot ok"></span>'+
+                '<span class="who">Poprawna:</span><span>'+letters[correctPos]+". "+escapeHtml(Q.o[Q.c])+'</span></div>';
+      }
+    } else {
+      html += '<div class="rev-line"><span class="dot ok"></span>'+
+              '<span class="who">Poprawna:</span><span>'+letters[correctPos]+". "+escapeHtml(Q.o[Q.c])+'</span></div>';
+    }
+    html += '<div class="rev-exp">'+escapeHtml(Q.e)+'</div>';
+    item.innerHTML = html;
+    rev.appendChild(item);
+  }
+
+  el("quiz").classList.add("hidden");
+  el("results").classList.remove("hidden");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function escapeHtml(s){
+  return String(s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+  el("qcount").textContent = QUESTIONS.length;
+
+  var modeBtns = document.querySelectorAll("#modes .mode");
+  modeBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      mode = b.getAttribute("data-mode");
+      modeBtns.forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true":"false"); });
+    });
+  });
+
+  el("startBtn").addEventListener("click", startQuiz);
+  el("nextBtn").addEventListener("click", next);
+  el("prevBtn").addEventListener("click", prev);
+  el("retryBtn").addEventListener("click", startQuiz);
+  el("homeBtn").addEventListener("click", function(){
+    el("results").classList.add("hidden");
+    el("quiz").classList.add("hidden");
+    el("start").classList.remove("hidden");
+    window.scrollTo({top:0});
+  });
+});
+</script>
+</body>
+</html>
